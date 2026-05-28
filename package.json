@@ -1,0 +1,18 @@
+{
+  "name": "dropbox-platform",
+  "version": "1.0.0",
+  "description": "Dropbox-Style File Storage & Sync Platform",
+  "scripts": {
+    "db:start": "docker-compose up -d",
+    "db:stop": "docker-compose down",
+    "backend:install": "pip install -r apps/backend/requirements.txt",
+    "backend:start": "cd apps/backend && uvicorn main:app --reload --port 8000",
+    "frontend:install": "cd apps/frontend && npm install",
+    "frontend:start": "cd apps/frontend && npm run dev",
+    "dev": "npm run db:start && concurrently \"npm run backend:start\" \"npm run frontend:start\"",
+    "install:all": "npm install && npm run backend:install && npm run frontend:install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
